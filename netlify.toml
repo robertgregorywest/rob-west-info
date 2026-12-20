@@ -5,6 +5,10 @@
 [build]
   command = "npm run build && npm run verify:build"
   publish = "dist"
+  # Skips builds for changes that cannot affect the site, such as agent skills
+  # and docs; see scripts/affects-site.js. Builds from the Kontent build hook
+  # always run.
+  ignore = "node ./scripts/affects-site.js --netlify"
 
 # Runs the smoke tests against the build output before every production
 # deploy, including deploys triggered from Kontent, and fails the build (so
