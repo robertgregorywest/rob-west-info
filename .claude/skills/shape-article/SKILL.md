@@ -14,7 +14,7 @@ A brief is the article's intent. **Believed** holds hypotheses Rob is testing, *
 
 2. **Research the prior art.** Find the strongest existing work on the idea: who has made this argument, and what would an informed reader already know? Record sources, with verified quotations marked, in `articles/<slug>/research.md`. Done when you can name the angle Rob would add that the prior art doesn't cover.
 
-3. **Start the brief** at `articles/<slug>/brief.md`, with status `shaping` and each section empty. From here the brief grows as the questioning settles each point, so Rob watches it take shape.
+3. **Start the brief** at `articles/<slug>/brief.md`, with status `shaping` and each section empty. Done when `brief.md` exists with its status and every section heading.
 
 4. **Grill Rob.** Ask one question at a time and give your recommended answer with each, until each of these is firm:
    - **Thesis**, in one sentence.
@@ -26,7 +26,7 @@ A brief is the article's intent. **Believed** holds hypotheses Rob is testing, *
    - **Out of scope**: what stays in `ideas.md` for later.
    - **Series role**: what it builds on, and what it leaves for the next piece.
 
-   Turn each Argument entry in the [writing smells](../review-article/smells.md) that could apply to the emerging brief into a question, so sprawl, a stray or overloaded example, a hindsight trap or a missing objection is caught before anything is drafted.
+   Turn each Argument entry in the [writing smells](../review-article/smells.md) that could apply to the emerging brief into a question.
 
    Write each item into its section of the brief as soon as it's firm, and log the decision Rob made with its date. Record each experience Rob describes under **Known**, in his words, with the date. Re-read the brief before every write, because Rob may edit between turns. Stop when Rob says the brief is right, or when every item above is firm.
 
