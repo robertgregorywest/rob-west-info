@@ -1,6 +1,6 @@
 ---
 name: shape-article
-description: Turn an idea from writing/ideas.md into an article brief by questioning Rob until the thesis, example and scope are firm.
+description: Turn an idea from writing/ideas.md into an article brief by questioning Rob until the thesis, example, reader and scope are firm.
 disable-model-invocation: true
 ---
 
@@ -14,17 +14,22 @@ A brief is the article's intent. **Believed** holds hypotheses Rob is testing, *
 
 2. **Research the prior art.** Find the strongest existing work on the idea: who has made this argument, and what would an informed reader already know? Record sources, with verified quotations marked, in `articles/<slug>/research.md`. Done when you can name the angle Rob would add that the prior art doesn't cover.
 
-3. **Grill Rob.** Ask one question at a time and give your recommended answer with each, until each of these is firm:
+3. **Start the brief** at `articles/<slug>/brief.md`, with status `shaping` and each section empty. From here the brief grows as the questioning settles each point, so Rob watches it take shape.
+
+4. **Grill Rob.** Ask one question at a time and give your recommended answer with each, until each of these is firm:
    - **Thesis**, in one sentence.
    - **Mechanism**: what would have to be happening underneath for the thesis to be true?
    - **Strongest objection**, and how the article meets it.
-   - **Example**: a real one from Rob's experience, or one marked hypothetical. Test it the way `review-article`'s Sceptic would: does it expose the central difficulty, or does an obvious fix solve it while leaving the thesis untouched?
+   - **Example**: a real one from Rob's experience, or one marked hypothetical.
+   - **Reader**: who the article is for, and the **prerequisites** they bring: the concepts the article can lean on from its first line. Demand too much and you shut readers out; explain too much inside and the opening drowns in definitions.
    - **Trigger and question**: what opens the piece?
    - **Out of scope**: what stays in `ideas.md` for later.
    - **Series role**: what it builds on, and what it leaves for the next piece.
 
-   Record each experience Rob describes under **Known**, in his words, with the date. Stop when Rob says the brief is right, or when every item above is firm.
+   Turn each Argument entry in the [writing smells](../review-article/smells.md) that could apply to the emerging brief into a question, so sprawl, a stray or overloaded example, a hindsight trap or a missing objection is caught before anything is drafted.
 
-4. **Write the brief** at `articles/<slug>/brief.md`, with status `shaping`, and log each decision Rob made with its date. In `ideas.md`, cut the idea's entry down to a link to the brief.
+   Write each item into its section of the brief as soon as it's firm, and log the decision Rob made with its date. Record each experience Rob describes under **Known**, in his words, with the date. Re-read the brief before every write, because Rob may edit between turns. Stop when Rob says the brief is right, or when every item above is firm.
 
-5. **Commit and push** ("Shape <title>"). Done when the push succeeds. Tell Rob the brief is ready for `/rob-west-article` (one-shot draft) or `/grow-article` (block by block).
+5. **Close the idea.** In `ideas.md`, cut the idea's entry down to a link to the brief.
+
+6. **Commit and push** ("Shape <title>"). Done when the push succeeds. Tell Rob the brief is ready for `/rob-west-article` (one-shot draft) or `/grow-article` (block by block).

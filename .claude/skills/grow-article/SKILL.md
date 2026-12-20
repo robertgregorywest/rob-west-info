@@ -18,7 +18,7 @@ The working copy is `writing/articles/<slug>/draft.md` (see the README in `writi
 
 2. **Settle the reader.** A concept is **grounded** when the reader can lean on it: they walked in knowing it (a **prerequisite**), or an earlier block introduced it. The unit is the idea, not the word; where the idea has a name, grounding it lands the idea and the name together. A block may lean only on grounded concepts, and every block grounds what it introduces. Keep the grounded list for the rest of the session.
 
-   Agree with Rob who the article is for and which prerequisites that reader brings. Recommend an answer. Demand too much and you shut readers out; ground too much inside and the opening drowns in definitions. Record the reader and prerequisites under **Shape** in the brief. Done when Rob agrees.
+   `shape-article` records the reader and prerequisites under **Shape** in the brief. When the brief has none, agree them with Rob now, recommending an answer, and record them there. Demand too much and you shut readers out; ground too much inside and the opening drowns in definitions. Done when the brief records a reader and prerequisites Rob has agreed.
 
 3. **Choose the opening.** Draft 2–3 candidate openings in Rob's voice from pile material, each a different trigger or way in to the brief's thesis. Show them all and have Rob pick one, combine them or write his own. If the chosen opening shifts the thesis, update **Believed** and log a dated decision. Done when Rob has chosen and the opening is in `draft.md`.
 
