@@ -24,23 +24,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # Full history, so the next step can find where the change starts.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
+
+      # `check` is a required status, so it always runs, but changes that can't
+      # touch the site (skills, docs; see scripts/affects-site.js) pass here
+      # and skip the steps below. Netlify's `ignore` command applies the same
+      # rule, so it skips the deploy preview this job would otherwise wait for.
+      - name: Check whether the site is affected
+        id: changes
+        run: node scripts/affects-site.js "$FROM" "$TO"
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event.pull_request.head.sha || github.sha }}
 
       # Caches npm's download cache rather than node_modules. When the lockfile
       # changes (every dependency PR), restore-keys falls back to the newest
       # cache from main, so npm only downloads what changed instead of all of
       # it.
       - uses: actions/cache@v4
+        if: steps.changes.outputs.site == 'true'
         with:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: npm-${{ runner.os }}-
 
       - run: npm ci
+        if: steps.changes.outputs.site == 'true'
 
       # Unit tests, build, then typecheck, lint and format.
       # Sourcing needs the real Kontent project (.env.template leaves the ID
@@ -53,6 +69,7 @@ jobs:
       # has Chromium's libraries. If a runner image change breaks that, the
       # smoke tests fail on a missing shared library; add `--with-deps` back.
       - name: Unit tests, build, typecheck, lint and format
+        if: steps.changes.outputs.site == 'true'
         run: |
           npx playwright install chromium &
           install=$!
@@ -67,7 +84,7 @@ jobs:
       # the time this step starts. Fails if the preview fails.
       - name: Wait for Netlify deploy preview
         id: preview
-        if: github.event_name == 'pull_request'
+        if: steps.changes.outputs.site == 'true' && github.event_name == 'pull_request'
         run: node scripts/wait-for-preview.js
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -77,6 +94,7 @@ jobs:
       # Netlify's own build are what gets tested. Pushes to main: against the
       # local build from the step above (BASE_URL is empty).
       - name: Smoke tests
+        if: steps.changes.outputs.site == 'true'
         run: npm run test:e2e
         env:
           BASE_URL: ${{ steps.preview.outputs.url }}
