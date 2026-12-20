@@ -8,7 +8,7 @@ Each reviewer reads only its own section, along with the shared rules below.
 - **Quote, then judge.** Each finding quotes the passage, names the smell from [smells.md](smells.md) or the rule it breaks, says why it matters to *this* article's argument, and gives the direction of a fix in one sentence. Rob writes the prose, so leave replacements out.
 - **Grade every finding:** **blocker** (it breaks the argument, a hard rule, or a claim the evidence doesn't support), **weakens** (a reader will notice and trust the piece less) or **nit**.
 - **Report the most serious findings first.** Stay under 400 words. If you find nothing worth reporting on your axis, say so in one line. A short report is better than a padded one.
-- The voice rules in `.claude/skills/rob-west-voice/SKILL.md` and the article-form Reference in `.claude/skills/rob-west-article/SKILL.md` are Rob's documented standards. A breach of either is a rule finding, not a smell.
+- The voice rules in `.claude/skills/rob-west-voice/SKILL.md` and the article form in `.claude/skills/rob-west-article/article-form.md` are Rob's documented standards. A breach of either is a rule finding, not a smell.
 
 ## Argument
 
