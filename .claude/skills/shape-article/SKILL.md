@@ -27,4 +27,4 @@ A brief is the article's intent. **Believed** holds hypotheses Rob is testing, *
 
 4. **Write the brief** at `articles/<slug>/brief.md`, with status `shaping`, and log each decision Rob made with its date. In `ideas.md`, cut the idea's entry down to a link to the brief.
 
-5. **Commit and push** ("Shape <title>"). Done when the push succeeds. Tell Rob the brief is ready for `/rob-west-article`.
+5. **Commit and push** ("Shape <title>"). Done when the push succeeds. Tell Rob the brief is ready for `/rob-west-article` (one-shot draft) or `/grow-article` (block by block).
