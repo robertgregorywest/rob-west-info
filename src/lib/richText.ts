@@ -1,14 +1,16 @@
 /**
  * Kontent rich text to HTML. Kontent's own markup passes through unchanged
  * except for what only the site can resolve: images (sized, responsive
- * `<img>` in a captioned figure), links to other articles, and the content
- * items embedded in the text (quotes and code). `RichText.astro` renders it.
+ * `<img>` in a captioned figure), links to other articles, tables (a header
+ * row, and room to scroll), and the content items embedded in the text (quotes
+ * and code). `RichText.astro` renders it.
  */
 import {
   escapeHtml,
   nodesToHTML,
   parseHTML,
   type DomHtmlNode,
+  type DomNode,
   type NodeToHtmlMap,
 } from '@kontent-ai/rich-text-resolver';
 import hljs from './highlight';
@@ -52,6 +54,39 @@ const renderLinkedBlock = (block: LinkedBlock): string => {
   }
 };
 
+/**
+ * Kontent tables have no header cells, so by convention the first row holds
+ * the column headings. This makes its cells `<th scope="col">`.
+ */
+const withTableHeaders = (node: DomNode): DomNode => {
+  if (node.type === 'text') return node;
+  if (node.tagName !== 'table') {
+    return { ...node, children: node.children.map(withTableHeaders) };
+  }
+  let isFirstRow = true;
+  const markRow = (child: DomNode): DomNode => {
+    if (child.type === 'text') return child;
+    if (child.tagName !== 'tr') {
+      return { ...child, children: child.children.map(markRow) };
+    }
+    if (!isFirstRow) return child;
+    isFirstRow = false;
+    return {
+      ...child,
+      children: child.children.map((cell) =>
+        cell.type === 'tag' && cell.tagName === 'td'
+          ? {
+              ...cell,
+              tagName: 'th',
+              attributes: { ...cell.attributes, scope: 'col' },
+            }
+          : cell
+      ),
+    };
+  };
+  return markRow(node);
+};
+
 const transformers = (richText: RichText): NodeToHtmlMap => {
   return {
     // An inline image: <figure data-image-id><img></figure>. Images without
@@ -79,6 +114,11 @@ const transformers = (richText: RichText): NodeToHtmlMap => {
       if (link === undefined) return children;
       return `<a href="/articles/${encodeURIComponent(link.urlSlug)}/">${children}</a>`;
     },
+    // Scrolls sideways when it's wider than the column (base.css). Focusable,
+    // so that it can be scrolled from the keyboard.
+    table: (node, children) =>
+      '<div class="table-scroll" role="region" aria-label="Table" tabindex="0">' +
+      `<table${attributesOf(node)}>${children}</table></div>`,
     // An embedded content item: <object type="application/kenticocloud"
     // data-codename>.
     object: (node, children) => {
@@ -99,4 +139,7 @@ const transformers = (richText: RichText): NodeToHtmlMap => {
 
 /** The HTML for a Kontent rich text element. */
 export const renderRichText = (richText: RichText): string =>
-  nodesToHTML(parseHTML(richText.html), transformers(richText));
+  nodesToHTML(
+    parseHTML(richText.html).map(withTableHeaders),
+    transformers(richText)
+  );

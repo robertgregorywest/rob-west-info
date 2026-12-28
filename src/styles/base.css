@@ -213,6 +213,42 @@ code {
   margin-bottom: 0;
 }
 
+/* Tables from Kontent (src/lib/richText.ts). A table too wide for the column
+   scrolls inside its wrapper, so the page itself never does. */
+.prose .table-scroll {
+  margin: 1.8em 0;
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.prose :is(th, td) {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.prose th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prose :is(th, td) > :last-child {
+  margin-bottom: 0;
+}
+
 .prose pre {
   margin: 1.8em 0;
   font-size: 0.875rem;
