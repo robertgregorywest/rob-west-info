@@ -60,6 +60,24 @@ describe('renderRichText', () => {
     expect(renderRichText(richText(html))).toBe(html);
   });
 
+  it('gives a table a header row and room to scroll', () => {
+    const html =
+      '<table><tbody><tr><td>Place</td><td>Price</td></tr><tr><td><strong>Katsura</strong></td><td>¥1,000</td></tr></tbody></table>';
+    expect(renderRichText(richText(html))).toBe(
+      '<div class="table-scroll" role="region" aria-label="Table" tabindex="0">' +
+        '<table><tbody><tr><th scope="col">Place</th><th scope="col">Price</th></tr>' +
+        '<tr><td><strong>Katsura</strong></td><td>¥1,000</td></tr></tbody></table></div>'
+    );
+  });
+
+  it('gives each table its own header row', () => {
+    const table =
+      '<table><tbody><tr><td>A</td></tr><tr><td>1</td></tr></tbody></table>';
+    const html = renderRichText(richText(table + table));
+    expect(html.match(/<th scope="col">A<\/th>/g)).toHaveLength(2);
+    expect(html.match(/<td>1<\/td>/g)).toHaveLength(2);
+  });
+
   it('writes void elements without a closing tag', () => {
     expect(renderRichText(richText('<p>a<br>b</p>'))).toBe('<p>a<br>b</p>');
   });
