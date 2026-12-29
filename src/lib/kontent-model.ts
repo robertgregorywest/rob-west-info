@@ -23,7 +23,8 @@ type TopicCodename =
   | 'devops'
   | 'coaching'
   | 'engineering_leadership'
-  | 'ai';
+  | 'ai'
+  | 'japan';
 
 type MetaData = {
   readonly meta_data__description: { readonly type: 'text' };
