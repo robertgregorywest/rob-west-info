@@ -31,7 +31,8 @@ Add a variant `note` listing anything Rob must check before publishing (the edit
 
 Replace each placeholder paragraph with `<object type="application/kenticocloud" data-type="component" data-id="NEW-UUID"></object>`, generating a fresh UUID per component, and add a matching entry to the Body's `components` array:
 
-- `[BLOCKQUOTE]`: type `a29c5520-7580-4b79-8646-e40d0e510185`, element `8e390706-ed2c-4ab2-97fe-8b0f83720387` (text: the quotation with its source).
+- `[BLOCKQUOTE]`: type `a29c5520-7580-4b79-8646-e40d0e510185`, element `8e390706-ed2c-4ab2-97fe-8b0f83720387` (text: the quotation). Use it only when no author is given.
+- `[ATTRIBUTED QUOTE]`: type `7369cd83-7d81-4dbf-ab5c-0e136c303335`, elements `60a18fbe-17a4-4e44-a62d-e10359bbc3e7` (text: the quotation, without quotation marks) and `8e437669-7a27-46ff-ac8a-3a648d067c11` (author, up to 150 characters). Use it whenever the author is given.
 - `[CODE: language]`: type `0ed92bd1-7496-4ba6-adde-7b0b360fe1e0`, elements `c9d95b91-4b9c-41f4-b194-75e4abeea44a` (code) and `feaccd9a-2520-476b-995d-f8963cf3f12a` (language).
 
 Example entry:
