@@ -47,9 +47,15 @@ const fetchArticleCount = async () => {
   url.searchParams.set('limit', '1');
   url.searchParams.set('includeTotalCount', 'true');
   const response = await fetch(url, {
-    headers: previewEnabled
-      ? { Authorization: `Bearer ${process.env.KONTENT_PREVIEW_KEY}` }
-      : {},
+    headers: {
+      // As in src/lib/kontent.ts: skip the Delivery API's cache, or a build
+      // triggered by publishing an article compares its pages with the old
+      // count and fails.
+      'X-KC-Wait-For-Loading-New-Content': 'true',
+      ...(previewEnabled && {
+        Authorization: `Bearer ${process.env.KONTENT_PREVIEW_KEY}`,
+      }),
+    },
   });
   if (!response.ok) {
     throw new Error(
