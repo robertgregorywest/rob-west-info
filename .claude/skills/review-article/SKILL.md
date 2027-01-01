@@ -9,6 +9,8 @@ Cold reviewers find what the drafter can't see, because the drafter reads what i
 
 The review reports. It doesn't edit. Rob decides what to act on.
 
+All five reviewers run unless Rob or the calling skill names a subset (a **partial review**). In a partial review, skip the steps and report sections that serve only the reviewers left out: steps 4 and 7 and the Thesis section belong to Argument, step 5 to Evidence, step 3 to Regression.
+
 ## Steps
 
 Article material lives in `writing/`, a separate private git repo (`robertgregorywest/rob-west-writing`). Its README describes the layout. If `writing/` is missing, clone the repo into it; otherwise `git pull` it first.
@@ -31,12 +33,12 @@ Article material lives in `writing/`, a separate private git repo (`robertgregor
 
 5. **Gather source material** for the Evidence reviewer: the article's `brief.md`, whose **Known** section lists facts Rob has confirmed; its `research.md`; the sources file of its series; and `note.md`. Done when you have a list of the paths that exist.
 
-6. **Dispatch the reviewers in parallel.** Send all of them in one message as `general-purpose` sub-agents. Each prompt holds only:
+6. **Dispatch the reviewers in parallel.** Send every reviewer in this run in one message as `general-purpose` sub-agents. Each prompt holds only:
    - the absolute path to `current.md` (and `previous.md` for Regression);
    - the absolute paths to [reviewers.md](reviewers.md) and [smells.md](smells.md), with the name of its section in `reviewers.md`;
    - for Argument, the absolute paths to the series file named in the brief and to `writing/ideas.md`, which it reads only after its blind thesis;
    - for Evidence, the source-material paths;
-   - for Regression, the most recent earlier `report-*.md` in the review folder.
+   - for Regression, the most recent earlier `report-*.md` in the review folder and, if that was a partial review, the most recent full one too.
 
    Done when every dispatched reviewer has returned.
 
@@ -48,6 +50,7 @@ Article material lives in `writing/`, a separate private git repo (`robertgregor
 
 ```
 # Review: <title> (<version reviewed>, <date>)
+Reviewers: all | <those that ran>
 
 ## Thesis
 Stated (<source>): …
