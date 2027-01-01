@@ -62,5 +62,5 @@ You have `previous.md`, `current.md` and any earlier review reports. Compare the
 
 - **Lost.** What did the previous version do well that the current one no longer does? Examples, distinctions, admitted limits, a sharper line.
 - **Introduced.** What's new and worse? New references, new claims needing support, new topics, revision residue left over from the change.
-- **Earlier findings.** For each finding in the most recent earlier report: fixed, still open or reintroduced.
+- **Earlier findings.** For each finding in the earlier reports you were given: fixed, still open or reintroduced.
 - **Net.** One sentence: is the current version better, worse or mixed, and on which axis?
