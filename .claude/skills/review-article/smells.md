@@ -16,6 +16,9 @@ Smells are heuristics, so call each one a *possible* smell and judge it against 
 - **Recap ending**: the ending restates the introduction, or concludes more than the body earned. → End on the consequence or question the argument has earned.
 - **Restated thesis**: the thesis is spelt out in several places. → State it once and let the argument carry it.
 - **Unused framework**: a taxonomy or model is introduced and never applied. → Use it or cut it.
+- **Unshown value**: something is praised, or its workings explained, without showing what it was like or what it gave people. → Ask Rob for one specific memory or use, and show that. *teamLab's misty room, the view at Ginkaku-ji, the dishes at Saryō Tesshin, and coffee in Kamakura.*
+- **Unset example**: an anecdote or mechanism arrives before the reader knows what it's for, or what it depends on. → Make the point or explain the parts first. *The Ghibli tickets "out of the blue", the platform scene that didn't answer the Google Doc question, and the checks before the reader had seen a Day.*
+- **Incidental detail**: something true from the research or the history that doesn't help the reader understand or use the subject. → Cut it, however good the story. *The chef's career change, the committee behind the crossing sounds, the gap in the trip planning, and the two festivals on 22 October.*
 
 ## Evidence
 
@@ -23,6 +26,7 @@ Smells are heuristics, so call each one a *possible* smell and judge it against 
 - **Borrowed authority**: a source cited for weight, saying what Rob's reasoning already says. → Cut it, or link the relevant words and keep the sentence about the finding.
 - **Second-hand source**: a quotation or idea taken from a summary but presented as if the original was read. → Say whose summary it is.
 - **Phantom experience**: a first-person event, feeling or detail that doesn't trace to Rob's material, or that's misremembered. → Confirm with Rob. *The 30/15s detail, and "I noticed a missing concept" when what Rob noticed was rising complexity.*
+- **Borrowed view**: a reason, ranking or judgement taken from an agent's notes and written as if it were Rob's. → Ask him, or say where it came from. *Three times in the Wayfinder piece: why the days couldn't be shaped yet, "the choice that mattered most", and Explore being more than they needed.*
 - **Inference as fact**: an interpretation stated as an observation. → Mark it as interpretation.
 - **Endorsement creep**: a tool or product endorsed further than the analysis supports. → Endorse no further than the analysis goes. *OpenSpec, which Rob would endorse only if every concern were met.*
 
